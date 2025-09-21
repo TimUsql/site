@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>60 дней вместе 💖</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ffe4e1, #ffb6c1);
+            color: #4B0082;
+            text-align: center;
+            padding: 50px 20px;
+            overflow: hidden;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            max-width: 600px;
+            margin: 0 auto;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            position: relative;
+            z-index: 2;
+        }
+
+        h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+
+        p {
+            font-size: 1.2em;
+            line-height: 1.6;
+        }
+
+        .heart {
+            font-size: 2em;
+            animation: pulse 1.5s infinite;
+            color: red;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        footer {
+            margin-top: 40px;
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        /* Падающие сердечки */
+        .falling-heart {
+            position: fixed;
+            top: -50px;
+            font-size: 24px;
+            animation: fall linear infinite;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <audio id="bg-music" autoplay loop>
+        <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mp3">
+        Твой браузер не поддерживает аудио.
+    </audio>
+
+    <div class="card">
+        <h1>💖 60 Дней Вместе 💖</h1>
+        <p>Сегодня исполняется ровно <strong>60 дней</strong> с того момента, как мы начали этот чудесный путь вместе.</p>
+        <p>Каждый день с тобой — это подарок, наполненный теплом, заботой и улыбками.</p>
+        <p>Спасибо, что ты рядом. Я невероятно счастлив, что мы вместе.</p>
+        <div class="heart">❤️</div>
+        <p>С любовью, <br> Твой Темик &lt;3</p>
+    </div>
+    <footer>
+        Сделано с любовью, Зарочке, 2025
+    </footer>
+
+    <script>
+        // Падающие сердечки
+        const hearts = ["❤️", "💖", "💕", "💘"];
+        function createHeart() {
+            const heart = document.createElement("div");
+            heart.classList.add("falling-heart");
+            heart.innerText = hearts[Math.floor(Math.random() * hearts.length)];
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+
+        setInterval(createHeart, 300);
+        
+        // Автоигра музыки при взаимодействии (для мобильных браузеров)
+        document.addEventListener("click", () => {
+            const music = document.getElementById("bg-music");
+            if (music.paused) {
+                music.play().catch(() => {});
+            }
+        });
+    </script>
+</body>
+</html>
